@@ -32,8 +32,9 @@ impl PyPipeline {
         let dir = data_dir
             .map(std::path::PathBuf::from)
             .unwrap_or_else(crate::pipeline::default_data_dir);
-        let inner = crate::pipeline::Pipeline::from_dir_opts_with_user_dict(&dir, punc_norm, user_dict)
-            .map_err(|e| pyo3::exceptions::PyRuntimeError::new_err(e.to_string()))?;
+        let inner =
+            crate::pipeline::Pipeline::from_dir_opts_with_user_dict(&dir, punc_norm, user_dict)
+                .map_err(|e| pyo3::exceptions::PyRuntimeError::new_err(e.to_string()))?;
         Ok(PyPipeline { inner })
     }
 
